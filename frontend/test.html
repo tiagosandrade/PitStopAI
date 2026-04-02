@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test PitStopAI</title>
+</head>
+<body>
+    <h1>Testando servidor PitStopAI</h1>
+    <p>Servidor está rodando em: http://localhost:5173/</p>
+    <p>Status: <span id="status">Testando...</span></p>
+    
+    <script>
+        fetch('http://localhost:5173/')
+            .then(response => {
+                document.getElementById('status').textContent = 
+                    `OK! Status: ${response.status} ${response.statusText}`;
+            })
+            .catch(error => {
+                document.getElementById('status').textContent = 
+                    `Erro: ${error.message}`;
+            });
+    </script>
+</body>
+</html>
